@@ -36,7 +36,9 @@ jobs:
             git add app/convoy.keystore && git commit -m "Add signing key" && git push || true
           fi
 
-      - uses: android-actions/setup-android@v3
+      # GitHub's Ubuntu runners already include the Android SDK (ANDROID_HOME is set).
+      - name: Check Android SDK
+        run: echo "Android SDK at $ANDROID_HOME" && ls "$ANDROID_HOME"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
